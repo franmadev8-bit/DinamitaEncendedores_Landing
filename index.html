@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DINAMITA | Encendedores — El Fuego que no se Apaga</title>
+  <meta name="description" content="Encendedores DINAMITA. Calidad barrial, llama que no falla. Pedí los tuyos y que explote el rock." />
+  <meta name="keywords" content="encendedores, dinamita, encendedores argentina, encendedores rockeros, encendedores populares, comprar encendedores, encendedores personalizados" />
+  <meta property="og:title" content="DINAMITA Encendedores | El Fuego que no se Apaga" />
+  <meta property="og:description" content="Encendedores con onda rockera argentina. Calidad real, precio de barrio." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: Bebas Neue para display + Oswald para cuerpo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;700&family=Special+Elite&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --naranja: #FF6B00;
+      --naranja-vivo: #FF8C00;
+      --negro: #0a0a0a;
+      --negro-medio: #141414;
+      --negro-suave: #1e1e1e;
+      --gris: #2a2a2a;
+      --gris-claro: #888;
+      --blanco: #f5f0e8;
+      --crema: #e8d5b0;
+      --rojo: #cc2200;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--negro);
+      color: var(--blanco);
+      font-family: 'Oswald', sans-serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* ========== TEXTURA DE FONDO ========== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ========== NAVBAR ========== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      background: rgba(10,10,10,0.92);
+      border-bottom: 2px solid var(--naranja);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--naranja);
+      letter-spacing: 4px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--blanco);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--naranja); }
+
+    .nav-cta {
+      background: var(--naranja);
+      color: var(--negro) !important;
+      padding: 0.4rem 1.2rem;
+      font-weight: 700 !important;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--naranja-vivo) !important; color: var(--negro) !important; }
+
+    /* ========== HERO ========== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    /* Patrón de estrellas/explosiones de fondo */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 60% 40% at 20% 30%, rgba(255,107,0,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 80% 70%, rgba(204,34,0,0.1) 0%, transparent 60%);
+      z-index: 0;
+    }
+
+    .floating-bombs {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bomb {
+      position: absolute;
+      opacity: 0.12;
+      animation: floatBomb linear infinite;
+      font-size: 2rem;
+    }
+
+    @keyframes floatBomb {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.12; }
+      50% { opacity: 0.2; }
+      100% { transform: translateY(-30px) rotate(15deg); opacity: 0.12; }
+    }
+
+    .hero-tag {
+      font-family: 'Special Elite', serif;
+      font-size: 0.9rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 20vw, 16rem);
+      line-height: 0.85;
+      letter-spacing: -2px;
+      color: var(--blanco);
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+
+    .hero-title span {
+      color: var(--naranja);
+      display: block;
+      -webkit-text-stroke: 2px var(--naranja);
+    }
+
+    .hero-title .outline {
+      color: transparent;
+      -webkit-text-stroke: 3px var(--blanco);
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-family: 'Special Elite', serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--crema);
+      margin: 1.5rem 0 2.5rem;
+      max-width: 600px;
+      line-height: 1.6;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.6s forwards;
+    }
+
+    .hero-subtitle em {
+      color: var(--naranja);
+      font-style: normal;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s forwards;
+    }
+
+    .btn-primary {
+      background: var(--naranja);
+      color: var(--negro);
+      padding: 1rem 2.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      text-decoration: none;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      transition: transform 0.2s, background 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      transform: translateX(-100%) skewX(-20deg);
+      transition: transform 0.3s;
+    }
+
+    .btn-primary:hover::before { transform: translateX(100%) skewX(-20deg); }
+    .btn-primary:hover { transform: scale(1.05); }
+
+    .btn-secondary {
+      border: 2px solid var(--blanco);
+      color: var(--blanco);
+      padding: 1rem 2.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      text-decoration: none;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--blanco);
+      color: var(--negro);
+    }
+
+    .hero-badge {
+      margin-top: 3rem;
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gris-claro);
+      opacity: 0;
+      animation: fadeUp 0.7s 1s forwards;
+    }
+
+    /* Línea decorativa */
+    .hero-line {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s forwards;
+    }
+
+    .hero-line span {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: var(--gris-claro);
+      text-transform: uppercase;
+    }
+
+    .scroll-arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 2px solid var(--naranja);
+      border-bottom: 2px solid var(--naranja);
+      transform: rotate(45deg);
+      animation: arrowBounce 1.2s ease-in-out infinite;
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: rotate(45deg) translate(0,0); }
+      50% { transform: rotate(45deg) translate(4px, 4px); }
+    }
+
+    /* ========== TICKER ========== */
+    .ticker-wrap {
+      background: var(--naranja);
+      padding: 0.6rem 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    .ticker {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 25s linear infinite;
+    }
+
+    .ticker span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      color: var(--negro);
+      padding: 0 2rem;
+    }
+
+    .ticker span::after {
+      content: '💥';
+      margin-left: 1.5rem;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ========== SECCIONES GENERALES ========== */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 0.5rem;
+      font-family: 'Special Elite', serif;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 0.9;
+      margin-bottom: 1rem;
+    }
+
+    /* ========== SOBRE NOSOTROS ========== */
+    #nosotros {
+      padding: 8rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .nosotros-visual {
+      position: relative;
+    }
+
+    .nosotros-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--negro-medio);
+      border: 2px solid var(--naranja);
+      overflow: hidden;
+    }
+
+    /* Mock encendedor SVG */
+    .lighter-main {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nosotros-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,107,0,0.1), transparent 60%);
+    }
+
+    .nosotros-img-wrap::after {
+      content: 'DINA\AMITA';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 8rem;
+      color: rgba(255,107,0,0.06);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      white-space: pre;
+      line-height: 0.8;
+      text-align: center;
+    }
+
+    .nosotros-corner {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 80px;
+      height: 80px;
+      background: var(--naranja);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      color: var(--negro);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .nosotros-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #bbb;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .nosotros-text p strong {
+      color: var(--blanco);
+      font-weight: 500;
+    }
+
+    .nosotros-text p em {
+      color: var(--naranja);
+      font-style: normal;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat {
+      border-left: 3px solid var(--naranja);
+      padding-left: 1rem;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--naranja);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gris-claro);
+    }
+
+    /* ========== PRODUCTOS ========== */
+    #productos {
+      padding: 8rem 2rem;
+      background: var(--negro-medio);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #productos::before {
+      content: 'FUEGO';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30vw;
+      color: rgba(255,107,0,0.025);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .productos-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .productos-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2px;
+    }
+
+    .producto-card {
+      background: var(--negro-suave);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .producto-card:hover { transform: translateY(-6px); }
+
+    .producto-card:hover .card-overlay { opacity: 1; }
+
+    .card-img {
+      aspect-ratio: 3/4;
+      background: var(--gris);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Encendedor SVG ilustrado */
+    .card-img svg {
+      width: 60%;
+      height: auto;
+      transition: transform 0.3s;
+      filter: drop-shadow(0 10px 30px rgba(255,107,0,0.3));
+    }
+
+    .producto-card:hover .card-img svg {
+      transform: scale(1.1) rotate(-3deg);
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255,107,0,0.15);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-overlay span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 3px;
+      background: var(--naranja);
+      color: var(--negro);
+      padding: 0.5rem 1.5rem;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+
+    .card-info {
+      padding: 1.2rem 1.5rem;
+      border-top: 1px solid rgba(255,107,0,0.2);
+    }
+
+    .card-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--gris-claro);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: -8px;
+      background: var(--naranja);
+      color: var(--negro);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      padding: 0.2rem 1rem 0.2rem 1.2rem;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%);
+    }
+
+    /* ========== POR QUÉ ELEGIRNOS ========== */
+    #ventajas {
+      padding: 8rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .ventajas-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .ventajas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1px;
+      background: rgba(255,107,0,0.15);
+      border: 1px solid rgba(255,107,0,0.15);
+    }
+
+    .ventaja-item {
+      background: var(--negro);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .ventaja-item:hover { background: var(--negro-medio); }
+
+    .ventaja-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--naranja);
+      transition: height 0.3s;
+    }
+
+    .ventaja-item:hover::before { height: 100%; }
+
+    .ventaja-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+      filter: grayscale(0.3);
+      transition: transform 0.3s;
+    }
+
+    .ventaja-item:hover .ventaja-icon { transform: scale(1.2) rotate(-5deg); }
+
+    .ventaja-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+      color: var(--blanco);
+    }
+
+    .ventaja-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--gris-claro);
+      font-weight: 300;
+    }
+
+    /* ========== TESTIMONIOS ========== */
+    #testimonios {
+      background: var(--negro-medio);
+      padding: 6rem 2rem;
+      overflow: hidden;
+    }
+
+    .testimonios-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .testimonios-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .testimonios-slider {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--naranja) var(--negro);
+    }
+
+    .testimonio-card {
+      min-width: 300px;
+      background: var(--negro-suave);
+      padding: 2rem;
+      border-left: 3px solid var(--naranja);
+      flex-shrink: 0;
+    }
+
+    .testimonio-text {
+      font-family: 'Special Elite', serif;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #ccc;
+      margin-bottom: 1rem;
+    }
+
+    .testimonio-text::before { content: '"'; color: var(--naranja); font-size: 1.5rem; }
+    .testimonio-text::after { content: '"'; color: var(--naranja); font-size: 1.5rem; }
+
+    .testimonio-autor {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      color: var(--naranja);
+    }
+
+    .testimonio-lugar {
+      font-size: 0.75rem;
+      color: var(--gris-claro);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ========== BANNER ROCKERO ========== */
+    .banner-rock {
+      background: var(--naranja);
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-rock::before {
+      content: '🔥';
+      position: absolute;
+      font-size: 20rem;
+      opacity: 0.07;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .banner-rock h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      color: var(--negro);
+      line-height: 0.9;
+      letter-spacing: -1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .banner-rock p {
+      font-family: 'Special Elite', serif;
+      font-size: 1.1rem;
+      color: rgba(0,0,0,0.7);
+      margin-top: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ========== PEDIDOS ========== */
+    #pedidos {
+      padding: 8rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .pedidos-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .pedidos-header p {
+      font-size: 1rem;
+      color: var(--gris-claro);
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    .form-wrap {
+      background: var(--negro-medio);
+      border: 1px solid rgba(255,107,0,0.2);
+      padding: 3rem;
+      position: relative;
+    }
+
+    .form-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--naranja), var(--rojo), var(--naranja));
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--naranja);
+    }
+
+    input, select, textarea {
+      background: var(--negro-suave);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 2px solid rgba(255,107,0,0.3);
+      color: var(--blanco);
+      padding: 0.8rem 1rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-bottom-color: var(--naranja);
+    }
+
+    select option { background: var(--negro); }
+
+    textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .btn-submit {
+      background: var(--naranja);
+      color: var(--negro);
+      border: none;
+      padding: 1.1rem 4rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+      cursor: pointer;
+      clip-path: polygon(15px 0%, 100% 0%, calc(100% - 15px) 100%, 0% 100%);
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-submit:hover {
+      background: var(--naranja-vivo);
+      transform: scale(1.03);
+    }
+
+    .btn-submit:active { transform: scale(0.97); }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: #25D366;
+      color: var(--negro);
+      padding: 1rem 2.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      text-decoration: none;
+      margin-top: 1.5rem;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      transition: all 0.2s;
+    }
+
+    .whatsapp-btn:hover { background: #20ba5a; transform: scale(1.03); }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--gris-claro);
+      text-align: center;
+      margin-top: 1rem;
+      letter-spacing: 1px;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--negro-medio);
+      border-top: 2px solid var(--naranja);
+      padding: 4rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--naranja);
+      letter-spacing: 4px;
+      display: block;
+      line-height: 0.9;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--gris-claro);
+      margin-top: 0.8rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .footer-col h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      color: var(--naranja);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li {
+      font-size: 0.85rem;
+      color: var(--gris-claro);
+      margin-bottom: 0.5rem;
+      font-weight: 300;
+    }
+
+    .footer-col ul li a {
+      color: var(--gris-claro);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--naranja); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: var(--gris-claro);
+      letter-spacing: 1px;
+    }
+
+    .footer-bottom span {
+      color: var(--naranja);
+    }
+
+    /* ========== ANIMACIONES ========== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Flame cursor effect */
+    .spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--naranja);
+      animation: sparkFade 0.6s forwards;
+    }
+
+    @keyframes sparkFade {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0) translateY(-20px); opacity: 0; }
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--naranja);
+      color: var(--negro);
+      padding: 1rem 2rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+      transition: transform 0.4s ease;
+      z-index: 9999;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+
+      #nosotros {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .footer-inner { grid-template-columns: 1fr; }
+
+      .stats-row { flex-direction: column; }
+
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav>
+    <a class="nav-logo" href="#hero" style="display:flex;align-items:center;">
+      <!-- Logo Dinamita: encendedor + bomba + texto -->
+      <svg width="140" height="44" viewBox="0 0 280 88" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cuerpo encendedor -->
+        <rect x="4" y="28" width="38" height="54" rx="4" fill="#1a1a1a" stroke="#FF6B00" stroke-width="1.5"/>
+        <!-- Etiqueta naranja -->
+        <rect x="7" y="40" width="32" height="38" rx="2" fill="#FF6B00"/>
+        <!-- Texto DINA MITA en etiqueta -->
+        <text x="23" y="57" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="10" fill="#0a0a0a" font-weight="bold">DINA</text>
+        <text x="23" y="70" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="10" fill="#0a0a0a" font-weight="bold">MITA</text>
+        <!-- Cabeza encendedor -->
+        <rect x="10" y="18" width="26" height="13" rx="3" fill="#2a2a2a" stroke="#FF6B00" stroke-width="1"/>
+        <!-- Rueda -->
+        <circle cx="23" cy="24" r="5" fill="#333" stroke="#FF8C00" stroke-width="1"/>
+        <line x1="20" y1="21" x2="26" y2="27" stroke="#FF6B00" stroke-width="1"/>
+        <line x1="26" y1="21" x2="20" y2="27" stroke="#FF6B00" stroke-width="1"/>
+        <!-- Llama -->
+        <ellipse cx="23" cy="11" rx="4" ry="7" fill="#FF6B00">
+          <animate attributeName="ry" values="7;9;5;8;7" dur="0.5s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="23" cy="7" rx="2.5" ry="5" fill="#FFD700">
+          <animate attributeName="ry" values="5;7;3;6;5" dur="0.45s" repeatCount="indefinite"/>
+        </ellipse>
+
+        <!-- Explosión estrella -->
+        <g transform="translate(54,34)">
+          <polygon points="0,-14 3,-5 12,-8 6,0 12,8 3,5 0,14 -3,5 -12,8 -6,0 -12,-8 -3,-5" fill="#FF6B00" opacity="0.9"/>
+          <polygon points="0,-9 2,-3 8,-5 4,0 8,5 2,3 0,9 -2,3 -8,5 -4,0 -8,-5 -2,-3" fill="#FFD700" opacity="0.7"/>
+        </g>
+
+        <!-- Bomba -->
+        <circle cx="82" cy="52" r="18" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+        <!-- Brillo en la bomba -->
+        <circle cx="77" cy="46" r="4" fill="rgba(255,255,255,0.08)"/>
+        <!-- Mecha de la bomba -->
+        <path d="M94 36 Q102 24 96 16" stroke="#888" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Chispa en la mecha -->
+        <g transform="translate(96,16)">
+          <polygon points="0,-6 1.5,-2 5,-3.5 2.5,0 5,3.5 1.5,2 0,6 -1.5,2 -5,3.5 -2.5,0 -5,-3.5 -1.5,-2" fill="#FF6B00">
+            <animate attributeName="opacity" values="1;0.3;1" dur="0.4s" repeatCount="indefinite"/>
+          </polygon>
+        </g>
+        <!-- Ojos de la bomba -->
+        <circle cx="77" cy="52" r="2" fill="#333"/>
+        <circle cx="87" cy="52" r="2" fill="#333"/>
+
+        <!-- Texto DINAMITA grande -->
+        <text x="116" y="48" font-family="'Bebas Neue',sans-serif" font-size="36" fill="#FF6B00" letter-spacing="2" font-weight="bold">DINA</text>
+        <text x="116" y="80" font-family="'Bebas Neue',sans-serif" font-size="36" fill="#FF6B00" letter-spacing="2" font-weight="bold">MITA</text>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#ventajas">¿Por qué?</a></li>
+      <li><a href="#testimonios">Reviews</a></li>
+      <li><a href="#pedidos" class="nav-cta">PEDÍ AHORA</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero">
+    <!-- Bombas flotando -->
+    <div class="floating-bombs" id="floatingBombs"></div>
+
+    <p class="hero-tag">🔥 Encendedores artesanales</p>
+
+    <!-- Logo hero grande -->
+    <div class="hero-logo-wrap" style="position:relative;z-index:1;opacity:0;animation:fadeUp 0.7s 0.4s forwards;">
+      <svg width="100%" viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;filter:drop-shadow(0 0 40px rgba(255,107,0,0.35))">
+        <!-- ENCENDEDOR -->
+        <rect x="10" y="60" width="72" height="148" rx="9" fill="#1a1a1a" stroke="#FF6B00" stroke-width="2.5"/>
+        <rect x="17" y="88" width="58" height="104" rx="4" fill="#FF6B00"/>
+        <text x="46" y="132" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="22" fill="#0a0a0a" font-weight="bold">DINA</text>
+        <text x="46" y="162" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="22" fill="#0a0a0a" font-weight="bold">MITA</text>
+        <rect x="18" y="38" width="56" height="26" rx="6" fill="#252525" stroke="#FF6B00" stroke-width="1.5"/>
+        <circle cx="46" cy="50" r="11" fill="#333" stroke="#FF8C00" stroke-width="2"/>
+        <line x1="40" y1="44" x2="52" y2="56" stroke="#FF6B00" stroke-width="1.5"/>
+        <line x1="52" y1="44" x2="40" y2="56" stroke="#FF6B00" stroke-width="1.5"/>
+        <ellipse cx="46" cy="20" rx="8" ry="16" fill="#FF6B00"><animate attributeName="ry" values="16;21;12;18;16" dur="0.55s" repeatCount="indefinite"/><animate attributeName="cx" values="46;44;48;46;44;46" dur="0.4s" repeatCount="indefinite"/></ellipse>
+        <ellipse cx="46" cy="12" rx="5" ry="11" fill="#FFD700"><animate attributeName="ry" values="11;15;8;13;11" dur="0.5s" repeatCount="indefinite"/></ellipse>
+        <ellipse cx="46" cy="6" rx="3" ry="7" fill="white" opacity="0.8"><animate attributeName="ry" values="7;10;5;8;7" dur="0.45s" repeatCount="indefinite"/></ellipse>
+        <circle cx="46" cy="18" r="24" fill="none" stroke="#FF6B00" stroke-width="0.8" opacity="0.25"><animate attributeName="r" values="24;34;24" dur="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.25;0;0.25" dur="1s" repeatCount="indefinite"/></circle>
+        <!-- ESTRELLA IZQ -->
+        <g transform="translate(120,90)">
+          <polygon points="0,-28 6,-10 24,-16 12,0 24,16 6,10 0,28 -6,10 -24,16 -12,0 -24,-16 -6,-10" fill="#FF6B00"/>
+          <polygon points="0,-18 4,-6 16,-10 8,0 16,10 4,6 0,18 -4,6 -16,10 -8,0 -16,-10 -4,-6" fill="#FFD700" opacity="0.8"/>
+          <polygon points="0,-10 2,-3 9,-6 4,0 9,6 2,3 0,10 -2,3 -9,6 -4,0 -9,-6 -2,-3" fill="white" opacity="0.6"/>
+        </g>
+        <!-- BOMBA -->
+        <circle cx="190" cy="120" r="48" fill="#111" stroke="#222" stroke-width="2"/>
+        <circle cx="173" cy="103" r="10" fill="rgba(255,255,255,0.05)"/>
+        <path d="M232 78 Q252 48 240 28" stroke="#888" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g transform="translate(240,28)">
+          <polygon points="0,-12 3,-4 10,-7 5,0 10,7 3,4 0,12 -3,4 -10,7 -5,0 -10,-7 -3,-4" fill="#FF6B00"><animate attributeName="opacity" values="1;0.2;1" dur="0.35s" repeatCount="indefinite"/></polygon>
+          <polygon points="0,-7 2,-2 6,-4 3,0 6,4 2,2 0,7 -2,2 -6,4 -3,0 -6,-4 -2,-2" fill="#FFD700" opacity="0.8"><animate attributeName="opacity" values="0.8;0.1;0.8" dur="0.3s" repeatCount="indefinite"/></polygon>
+        </g>
+        <circle cx="176" cy="118" r="5" fill="#2a2a2a"/>
+        <circle cx="204" cy="118" r="5" fill="#2a2a2a"/>
+        <path d="M178 134 Q190 142 202 134" stroke="#2a2a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- ESTRELLA DER -->
+        <g transform="translate(258,80)">
+          <polygon points="0,-22 5,-8 18,-13 9,0 18,13 5,8 0,22 -5,8 -18,13 -9,0 -18,-13 -5,-8" fill="#FF6B00" opacity="0.9"/>
+          <polygon points="0,-14 3,-5 12,-8 6,0 12,8 3,5 0,14 -3,5 -12,8 -6,0 -12,-8 -3,-5" fill="#FFD700" opacity="0.7"/>
+        </g>
+        <!-- TEXTO DINAMITA -->
+        <text x="296" y="118" font-family="'Bebas Neue',sans-serif" font-size="88" fill="#FF6B00" letter-spacing="1" font-weight="bold">DINA</text>
+        <text x="296" y="205" font-family="'Bebas Neue',sans-serif" font-size="88" fill="#FF6B00" letter-spacing="1" font-weight="bold">MITA</text>
+      </svg>
+    </div>
+
+    <p class="hero-subtitle">
+      El fuego que <em>no se apaga</em>, el encendedor que <em>no te falla</em>.<br/>
+      Hecho con onda, vendido con garra. 100% argentino, 100% callejero.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#pedidos" class="btn-primary">💥 HACÉ TU PEDIDO</a>
+      <a href="#nosotros" class="btn-secondary">CONOCÉ LA HISTORIA</a>
+    </div>
+
+    <p class="hero-badge">⚡ Envíos a todo el país · Stock disponible · Precio mayorista</p>
+
+    <div class="hero-line">
+      <span>Bajá</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ========== TICKER ========== -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>ENCENDEDORES DINAMITA</span>
+      <span>FUEGO REAL PARA GENTE REAL</span>
+      <span>ENVÍOS A TODO EL PAÍS</span>
+      <span>PRECIOS DE BARRIO</span>
+      <span>CALIDAD QUE NO FALLA</span>
+      <span>ONDA ROCKERA ARGENTINA</span>
+      <span>ENCENDEDORES DINAMITA</span>
+      <span>FUEGO REAL PARA GENTE REAL</span>
+      <span>ENVÍOS A TODO EL PAÍS</span>
+      <span>PRECIOS DE BARRIO</span>
+      <span>CALIDAD QUE NO FALLA</span>
+      <span>ONDA ROCKERA ARGENTINA</span>
+    </div>
+  </div>
+
+  <!-- ========== NOSOTROS ========== -->
+  <section id="nosotros">
+    <div class="nosotros-visual reveal">
+      <div class="nosotros-img-wrap">
+        <div class="lighter-main">
+          <!-- Encendedor SVG principal -->
+          <svg viewBox="0 0 200 340" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cuerpo del encendedor -->
+            <rect x="30" y="80" width="140" height="230" rx="12" fill="#1a1a1a" stroke="#FF6B00" stroke-width="2"/>
+            <!-- Etiqueta -->
+            <rect x="38" y="130" width="124" height="150" rx="4" fill="#FF6B00"/>
+            <!-- Texto etiqueta -->
+            <text x="100" y="185" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="32" fill="#0a0a0a" font-weight="bold">DINA</text>
+            <text x="100" y="230" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="32" fill="#0a0a0a" font-weight="bold">MITA</text>
+            <!-- Rueda del encendedor -->
+            <rect x="55" y="55" width="90" height="35" rx="6" fill="#2a2a2a" stroke="#FF6B00" stroke-width="1.5"/>
+            <circle cx="100" cy="72" r="14" fill="#333" stroke="#FF8C00" stroke-width="2"/>
+            <line x1="94" y1="66" x2="106" y2="78" stroke="#FF6B00" stroke-width="2"/>
+            <line x1="106" y1="66" x2="94" y2="78" stroke="#FF6B00" stroke-width="2"/>
+            <!-- Llama animada -->
+            <g class="flame">
+              <ellipse cx="100" cy="38" rx="8" ry="14" fill="#FF6B00" opacity="0.9">
+                <animate attributeName="ry" values="14;18;12;16;14" dur="0.6s" repeatCount="indefinite"/>
+                <animate attributeName="cx" values="100;98;102;100;98;100" dur="0.4s" repeatCount="indefinite"/>
+              </ellipse>
+              <ellipse cx="100" cy="30" rx="5" ry="10" fill="#FFD700" opacity="0.8">
+                <animate attributeName="ry" values="10;14;8;12;10" dur="0.5s" repeatCount="indefinite"/>
+              </ellipse>
+              <ellipse cx="100" cy="24" rx="3" ry="7" fill="white" opacity="0.7">
+                <animate attributeName="ry" values="7;10;5;8;7" dur="0.45s" repeatCount="indefinite"/>
+              </ellipse>
+            </g>
+            <!-- Destellos -->
+            <circle cx="100" cy="38" r="22" fill="none" stroke="#FF6B00" stroke-width="0.5" opacity="0.3">
+              <animate attributeName="r" values="22;30;22" dur="1s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.3;0;0.3" dur="1s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Detalle inferior -->
+            <rect x="40" y="295" width="120" height="8" rx="3" fill="#111"/>
+            <rect x="50" y="300" width="100" height="3" rx="1.5" fill="#FF6B00" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="nosotros-corner">🔥<br/>MADE IN<br/>ARG</div>
+      </div>
+    </div>
+
+    <div class="nosotros-text reveal">
+      <p class="section-label">Nuestra historia</p>
+      <h2 class="section-title">EL FUEGO<br/>NACIÓ EN<br/>EL BARRIO</h2>
+      <p>
+        <strong>DINAMITA</strong> empezó como muchas cosas buenas de este país: 
+        <em>en una cocina</em>, con pocas lucas y muchas ganas. Un emprendimiento 
+        familiar con onda rockera, pensado para la gente de a pie, para los 
+        músicos, para los fierreros, para los que no se conforman con cualquier cosa.
+      </p>
+      <p>
+        Nos inspiramos en el <strong>rock argentino más callejero</strong>: esa energía 
+        del Indio, la crudeza de las Viejas Locas, la garra del Pity. Eso es lo que 
+        sale cuando prendés un <em>DINAMITA</em>: no es solo fuego, es actitud.
+      </p>
+      <p>
+        Encendedores con diseño exclusivo, <strong>calidad comprobada</strong>, 
+        precio accesible y esa identidad que no conseguís en ningún kiosco. 
+        Cada uno es una obra de arte de bolsillo.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-num">1000+</div>
+          <div class="stat-label">Encendedores vendidos</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">24hs</div>
+          <div class="stat-label">Preparación del pedido</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Clientes satisfechos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCTOS ========== -->
+  <section id="productos">
+    <div class="productos-inner">
+      <div class="productos-header reveal">
+        <div>
+          <p class="section-label">Nuestros encendedores</p>
+          <h2 class="section-title">EL ARSENAL<br/>DINAMITA</h2>
+        </div>
+        <a href="#pedidos" class="btn-primary">VER TODOS</a>
+      </div>
+
+      <div class="productos-grid">
+
+        <!-- Producto 1 -->
+        <div class="producto-card reveal">
+          <div class="card-badge">★ MÁS VENDIDO</div>
+          <div class="card-img">
+            <svg viewBox="0 0 160 260" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="60" width="120" height="180" rx="10" fill="#1a1a1a" stroke="#FF6B00" stroke-width="2"/>
+              <rect x="28" y="100" width="104" height="120" rx="4" fill="#FF6B00"/>
+              <text x="80" y="148" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="26" fill="#0a0a0a">DINA</text>
+              <text x="80" y="182" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="26" fill="#0a0a0a">MITA</text>
+              <!-- Estrella de explosión -->
+              <text x="80" y="96" text-anchor="middle" font-size="16" fill="#0a0a0a">💥</text>
+              <rect x="40" y="35" width="80" height="28" rx="5" fill="#222" stroke="#FF6B00" stroke-width="1.5"/>
+              <circle cx="80" cy="49" r="10" fill="#333" stroke="#FF8C00" stroke-width="1.5"/>
+              <ellipse cx="80" cy="20" rx="7" ry="12" fill="#FF6B00">
+                <animate attributeName="ry" values="12;16;10;14;12" dur="0.6s" repeatCount="indefinite"/>
+              </ellipse>
+              <ellipse cx="80" cy="13" rx="4" ry="8" fill="#FFD700">
+                <animate attributeName="ry" values="8;11;6;9;8" dur="0.5s" repeatCount="indefinite"/>
+              </ellipse>
+            </svg>
+          </div>
+          <div class="card-overlay"><span>PEDIR AHORA</span></div>
+          <div class="card-info">
+            <div class="card-name">CLÁSICO NARANJA</div>
+            <div class="card-desc">Diseño original · Llama ajustable</div>
+          </div>
+        </div>
+
+        <!-- Producto 2 -->
+        <div class="producto-card reveal">
+          <div class="card-img" style="background: #111;">
+            <svg viewBox="0 0 160 260" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="60" width="120" height="180" rx="10" fill="#0a0a0a" stroke="#cc2200" stroke-width="2"/>
+              <rect x="28" y="100" width="104" height="120" rx="4" fill="#cc2200"/>
+              <text x="80" y="148" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="26" fill="#f5f0e8">DINA</text>
+              <text x="80" y="182" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="26" fill="#f5f0e8">MITA</text>
+              <text x="80" y="96" text-anchor="middle" font-size="16" fill="#f5f0e8">🎸</text>
+              <rect x="40" y="35" width="80" height="28" rx="5" fill="#1a1a1a" stroke="#cc2200" stroke-width="1.5"/>
+              <circle cx="80" cy="49" r="10" fill="#222" stroke="#cc2200" stroke-width="1.5"/>
+              <ellipse cx="80" cy="20" rx="7" ry="12" fill="#cc2200">
+                <animate attributeName="ry" values="12;16;10;14;12" dur="0.65s" repeatCount="indefinite"/>
+              </ellipse>
+              <ellipse cx="80" cy="13" rx="4" ry="8" fill="#FF6B00">
+                <animate attributeName="ry" values="8;11;6;9;8" dur="0.5s" repeatCount="indefinite"/>
+              </ellipse>
+            </svg>
+          </div>
+          <div class="card-overlay"><span>PEDIR AHORA</span></div>
+          <div class="card-info">
+            <div class="card-name">EDICIÓN ROJA</div>
+            <div class="card-desc">Rock puro · Edición limitada</div>
+          </div>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="producto-card reveal">
+          <div class="card-badge" style="background:#888;color:#fff;">NUEVO</div>
+          <div class="card-img" style="background: #0d0d0d;">
+            <svg viewBox="0 0 160 260" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="60" width="120" height="180" rx="10" fill="#0d0d0d" stroke="#888" stroke-width="2"/>
+              <rect x="28" y="100" width="104" height="120" rx="4" fill="#222"/>
+              <!-- Estrellas decorativas -->
+              <text x="80" y="148" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="26" fill="#FF6B00">DINA</text>
+              <text x="80" y="182" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="26" fill="#FF6B00">MITA</text>
+              <text x="80" y="96" text-anchor="middle" font-size="16" fill="#FF6B00">⚡</text>
+              <rect x="40" y="35" width="80" height="28" rx="5" fill="#111" stroke="#888" stroke-width="1.5"/>
+              <circle cx="80" cy="49" r="10" fill="#1a1a1a" stroke="#888" stroke-width="1.5"/>
+              <ellipse cx="80" cy="20" rx="7" ry="12" fill="#FF6B00">
+                <animate attributeName="ry" values="12;17;9;15;12" dur="0.7s" repeatCount="indefinite"/>
+              </ellipse>
+              <ellipse cx="80" cy="12" rx="4" ry="8" fill="#FFF">
+                <animate attributeName="ry" values="8;12;6;10;8" dur="0.5s" repeatCount="indefinite"/>
+              </ellipse>
+            </svg>
+          </div>
+          <div class="card-overlay"><span>PEDIR AHORA</span></div>
+          <div class="card-info">
+            <div class="card-name">EDICIÓN NEGRA</div>
+            <div class="card-desc">Minimalista · Onda urbana</div>
+          </div>
+        </div>
+
+        <!-- Producto 4 -->
+        <div class="producto-card reveal">
+          <div class="card-img" style="background: #0f0f0f;">
+            <svg viewBox="0 0 160 260" xmlns="http://www.w3.org/2000/svg">
+              <!-- Cuerpo con patrón -->
+              <rect x="20" y="60" width="120" height="180" rx="10" fill="#1a1a1a" stroke="#FF6B00" stroke-width="2"/>
+              <rect x="28" y="100" width="104" height="120" rx="4" fill="#FF6B00"/>
+              <!-- Patrón de bombas -->
+              <circle cx="50" cy="138" r="10" fill="#0a0a0a" opacity="0.6"/>
+              <circle cx="110" cy="138" r="10" fill="#0a0a0a" opacity="0.6"/>
+              <circle cx="80" cy="155" r="10" fill="#0a0a0a" opacity="0.6"/>
+              <text x="80" y="192" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="18" fill="#0a0a0a">PACK x10</text>
+              <rect x="40" y="35" width="80" height="28" rx="5" fill="#222" stroke="#FF6B00" stroke-width="1.5"/>
+              <circle cx="80" cy="49" r="10" fill="#333" stroke="#FF8C00" stroke-width="1.5"/>
+              <ellipse cx="80" cy="20" rx="7" ry="12" fill="#FF6B00">
+                <animate attributeName="ry" values="12;15;11;13;12" dur="0.55s" repeatCount="indefinite"/>
+              </ellipse>
+              <ellipse cx="80" cy="13" rx="4" ry="8" fill="#FFD700">
+                <animate attributeName="ry" values="8;10;6;9;8" dur="0.45s" repeatCount="indefinite"/>
+              </ellipse>
+            </svg>
+          </div>
+          <div class="card-overlay"><span>PEDIR AHORA</span></div>
+          <div class="card-info">
+            <div class="card-name">PACK x10 MAYORISTA</div>
+            <div class="card-desc">Precio especial · Ideal reventa</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VENTAJAS ========== -->
+  <section id="ventajas">
+    <div class="ventajas-header reveal">
+      <p class="section-label">Razones para elegirnos</p>
+      <h2 class="section-title">¿POR QUÉ UN<br/><span style="color:var(--naranja)">DINAMITA?</span></h2>
+    </div>
+
+    <div class="ventajas-grid">
+      <div class="ventaja-item reveal">
+        <span class="ventaja-icon">🔥</span>
+        <div class="ventaja-title">LLAMA QUE NO FALLA</div>
+        <p class="ventaja-desc">Mecanismo de alta calidad, encendido al primer intento. No importa el viento, no importa el frío del campo o el calor del asfalto.</p>
+      </div>
+      <div class="ventaja-item reveal">
+        <span class="ventaja-icon">🎨</span>
+        <div class="ventaja-title">DISEÑO EXCLUSIVO</div>
+        <p class="ventaja-desc">Cada encendedor es una pieza con identidad propia. Diseños que representan la cultura rockera y popular argentina. No los vas a encontrar en ningún kiosco.</p>
+      </div>
+      <div class="ventaja-item reveal">
+        <span class="ventaja-icon">💰</span>
+        <div class="ventaja-title">PRECIO POPULAR</div>
+        <p class="ventaja-desc">Calidad real a precio de barrio. Sin intermediarios, sin sobreprecios. Ideal para regalar, para coleccionar, o para revender con ganancia.</p>
+      </div>
+      <div class="ventaja-item reveal">
+        <span class="ventaja-icon">📦</span>
+        <div class="ventaja-title">ENVÍOS A TODO EL PAÍS</div>
+        <p class="ventaja-desc">Mandamos a cada rincón de la Argentina. Correo Argentino, Andreani, OCA. Tu pedido llega embalado y seguro donde estés.</p>
+      </div>
+      <div class="ventaja-item reveal">
+        <span class="ventaja-icon">🤝</span>
+        <div class="ventaja-title">MAYORISTA Y MINORISTA</div>
+        <p class="ventaja-desc">Comprás uno para vos o comprás 100 para tu negocio. Precios especiales por cantidad. Ideal para kioscos, ferreterías, eventos y más.</p>
+      </div>
+      <div class="ventaja-item reveal">
+        <span class="ventaja-icon">⚡</span>
+        <div class="ventaja-title">ENTREGA EN 24/48 HS</div>
+        <p class="ventaja-desc">Preparamos tu pedido el mismo día. Si lo pedís antes del mediodía, ya está en camino. Rápido como la mecha de una dinamita.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BANNER ROCKERO ========== -->
+  <div class="banner-rock reveal">
+    <h2>NO LE APAGUES<br/>EL FUEGO AL ROCK</h2>
+    <p>Un encendedor DINAMITA en tu bolsillo es una declaración de principios.</p>
+  </div>
+
+  <!-- ========== TESTIMONIOS ========== -->
+  <section id="testimonios">
+    <div class="testimonios-inner">
+      <div class="testimonios-header reveal">
+        <p class="section-label">La gente habla</p>
+        <h2 class="section-title">VOCES DEL<br/>BARRIO</h2>
+      </div>
+
+      <div class="testimonios-slider">
+        <div class="testimonio-card">
+          <p class="testimonio-text">Compré un pack de 10 para el kiosco y se me vendieron todos en la semana. La gente pregunta por ellos, tienen una onda que engancha.</p>
+          <div class="testimonio-autor">MARIO G.</div>
+          <div class="testimonio-lugar">📍 Rosario, Santa Fe</div>
+        </div>
+        <div class="testimonio-card">
+          <p class="testimonio-text">Lo pedí para regalarle al viejo en su cumple, le encantó. Es el tipo de regalo que tiene identidad, no la típica pavada de kiosco.</p>
+          <div class="testimonio-autor">RAMIRO K.</div>
+          <div class="testimonio-lugar">📍 Córdoba Capital</div>
+        </div>
+        <div class="testimonio-card">
+          <p class="testimonio-text">Llegó en dos días y bien embalado. El encendedor es resistente, ya lo tiro y lo pisé dos veces y sigue andando perfecto. Recomiendo.</p>
+          <div class="testimonio-autor">LUCIANA P.</div>
+          <div class="testimonio-lugar">📍 La Plata, Buenos Aires</div>
+        </div>
+        <div class="testimonio-card">
+          <p class="testimonio-text">Somos una banda y los usamos de merch en los shows. La gente los ama, queda pintado. Encargo siempre en cantidad y el trato es excelente.</p>
+          <div class="testimonio-autor">SEBASTIÁN M.</div>
+          <div class="testimonio-lugar">📍 Buenos Aires, CABA</div>
+        </div>
+        <div class="testimonio-card">
+          <p class="testimonio-text">Nunca me falló, y eso que lo uso todos los días. La llama sale firme y el diseño sigue impecable después de meses. Vale cada peso.</p>
+          <div class="testimonio-autor">JORGE "EL TURCO" A.</div>
+          <div class="testimonio-lugar">📍 Mendoza</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PEDIDOS ========== -->
+  <section id="pedidos">
+    <div class="pedidos-header reveal">
+      <p class="section-label">Hacé tu pedido</p>
+      <h2 class="section-title">PRENDÉ LA<br/><span style="color:var(--naranja)">MECHA</span></h2>
+      <p>Completá el formulario y te contactamos a la brevedad con el precio final, envío y formas de pago. Sin vueltas, sin burocracia. Simple como encender un DINAMITA.</p>
+    </div>
+
+    <div class="form-wrap reveal">
+      <form id="pedidoForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre y Apellido</label>
+            <input type="text" id="nombre" placeholder="Tu nombre completo" required />
+          </div>
+          <div class="form-group">
+            <label for="telefono">WhatsApp / Teléfono</label>
+            <input type="tel" id="telefono" placeholder="+54 9 ..." required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="provincia">Provincia</label>
+            <select id="provincia" required>
+              <option value="" disabled selected>Seleccioná tu provincia</option>
+              <option>Buenos Aires</option>
+              <option>CABA</option>
+              <option>Córdoba</option>
+              <option>Santa Fe</option>
+              <option>Entre Ríos</option>
+              <option>Mendoza</option>
+              <option>Tucumán</option>
+              <option>Salta</option>
+              <option>Misiones</option>
+              <option>Chaco</option>
+              <option>Corrientes</option>
+              <option>Santiago del Estero</option>
+              <option>San Juan</option>
+              <option>Jujuy</option>
+              <option>Río Negro</option>
+              <option>Neuquén</option>
+              <option>Formosa</option>
+              <option>Chubut</option>
+              <option>San Luis</option>
+              <option>Catamarca</option>
+              <option>La Rioja</option>
+              <option>La Pampa</option>
+              <option>Santa Cruz</option>
+              <option>Tierra del Fuego</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cantidad">Cantidad</label>
+            <select id="cantidad" required>
+              <option value="" disabled selected>¿Cuántos encendedores?</option>
+              <option value="1">1 encendedor</option>
+              <option value="5">Pack x5</option>
+              <option value="10">Pack x10 (precio mayorista)</option>
+              <option value="25">Pack x25 (precio especial)</option>
+              <option value="50">Pack x50 (oferta)</option>
+              <option value="100+">100 o más (precio fábrica)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modelo">Modelo preferido</label>
+            <select id="modelo">
+              <option value="" disabled selected>¿Qué modelo te interesa?</option>
+              <option>Clásico Naranja (el más pedido)</option>
+              <option>Edición Roja</option>
+              <option>Edición Negra</option>
+              <option>Sorprendeme</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="email">Email (opcional)</label>
+            <input type="email" id="email" placeholder="tu@email.com" />
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label for="mensaje">Mensaje adicional (opcional)</label>
+          <textarea id="mensaje" placeholder="¿Tenés alguna consulta? ¿Querés algo personalizado? ¡Contanos!"></textarea>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn-submit">💥 ENVIAR PEDIDO</button>
+          <br/>
+          <a class="whatsapp-btn" href="https://wa.me/5491100000000?text=Hola!%20Vi%20la%20página%20de%20DINAMITA%20y%20quiero%20hacer%20un%20pedido%20💥" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#0a0a0a"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            ESCRIBINOS POR WHATSAPP
+          </a>
+          <p class="form-note">🔒 Tus datos están seguros. No spam, no pavadas. Solo fuego.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="160" height="70" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Encendedor pequeño -->
+          <rect x="4" y="30" width="44" height="82" rx="6" fill="#1a1a1a" stroke="#FF6B00" stroke-width="2"/>
+          <rect x="9" y="46" width="34" height="60" rx="3" fill="#FF6B00"/>
+          <text x="26" y="72" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#0a0a0a" font-weight="bold">DINA</text>
+          <text x="26" y="90" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#0a0a0a" font-weight="bold">MITA</text>
+          <rect x="10" y="18" width="32" height="15" rx="4" fill="#252525" stroke="#FF6B00" stroke-width="1"/>
+          <circle cx="26" cy="25" r="6" fill="#333" stroke="#FF8C00" stroke-width="1.5"/>
+          <ellipse cx="26" cy="10" rx="5" ry="9" fill="#FF6B00"><animate attributeName="ry" values="9;12;7;10;9" dur="0.5s" repeatCount="indefinite"/></ellipse>
+          <ellipse cx="26" cy="5" rx="3" ry="6" fill="#FFD700"><animate attributeName="ry" values="6;8;4;7;6" dur="0.45s" repeatCount="indefinite"/></ellipse>
+          <!-- Estrella -->
+          <g transform="translate(64,50)">
+            <polygon points="0,-16 3,-6 13,-9 7,0 13,9 3,6 0,16 -3,6 -13,9 -7,0 -13,-9 -3,-6" fill="#FF6B00"/>
+            <polygon points="0,-10 2,-4 9,-6 4,0 9,6 2,4 0,10 -2,4 -9,6 -4,0 -9,-6 -2,-4" fill="#FFD700" opacity="0.8"/>
+          </g>
+          <!-- Bomba -->
+          <circle cx="104" cy="66" r="28" fill="#111" stroke="#222" stroke-width="1.5"/>
+          <path d="M128 44 Q140 28 132 16" stroke="#888" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <g transform="translate(132,16)">
+            <polygon points="0,-8 2,-3 7,-5 3,0 7,5 2,3 0,8 -2,3 -7,5 -3,0 -7,-5 -2,-3" fill="#FF6B00"><animate attributeName="opacity" values="1;0.2;1" dur="0.4s" repeatCount="indefinite"/></polygon>
+          </g>
+          <circle cx="97" cy="64" r="3" fill="#2a2a2a"/>
+          <circle cx="111" cy="64" r="3" fill="#2a2a2a"/>
+          <!-- Texto -->
+          <text x="148" y="68" font-family="'Bebas Neue',sans-serif" font-size="50" fill="#FF6B00" letter-spacing="1" font-weight="bold">DINA</text>
+          <text x="148" y="114" font-family="'Bebas Neue',sans-serif" font-size="50" fill="#FF6B00" letter-spacing="1" font-weight="bold">MITA</text>
+        </svg>
+        <p>Encendedores con identidad argentina. Fuego de verdad para gente de verdad. Envíos a todo el país desde el corazón del barrio.</p>
+      </div>
+      <div class="footer-col">
+        <h4>NAVEGACIÓN</h4>
+        <ul>
+          <li><a href="#nosotros">Nuestra historia</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#ventajas">¿Por qué elegirnos?</a></li>
+          <li><a href="#testimonios">Opiniones</a></li>
+          <li><a href="#pedidos">Hacer un pedido</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>CONTACTO</h4>
+        <ul>
+          <li>📱 WhatsApp disponible</li>
+          <li>📦 Envíos a todo el país</li>
+          <li>🕐 Lun a Sáb 9 a 20 hs</li>
+          <li>⚡ Pedidos en 24/48 hs</li>
+          <li>💳 Efectivo / Transferencia</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <span>DINAMITA Encendedores</span> · Argentina</p>
+      <p>Hecho con <span>🔥</span> y garra argentina</p>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">💥 ¡PEDIDO RECIBIDO! TE CONTACTAMOS YA</div>
+
+  <script>
+    // ========== BOMBAS FLOTANDO EN HERO ==========
+    const bombsContainer = document.getElementById('floatingBombs');
+    const emojis = ['💣', '🔥', '💥', '⚡', '🎸'];
+    for (let i = 0; i < 20; i++) {
+      const b = document.createElement('div');
+      b.className = 'bomb';
+      b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      b.style.left = Math.random() * 100 + '%';
+      b.style.top = Math.random() * 100 + '%';
+      b.style.animationDuration = (3 + Math.random() * 4) + 's';
+      b.style.animationDelay = (Math.random() * 3) + 's';
+      b.style.fontSize = (1.5 + Math.random() * 2.5) + 'rem';
+      b.style.animationDirection = Math.random() > 0.5 ? 'alternate' : 'alternate-reverse';
+      bombsContainer.appendChild(b);
+    }
+
+    // ========== SCROLL REVEAL ==========
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ========== SPARKS EN EL CURSOR ==========
+    let lastSpark = 0;
+    document.addEventListener('mousemove', (e) => {
+      if (Date.now() - lastSpark < 60) return;
+      lastSpark = Date.now();
+      const spark = document.createElement('div');
+      spark.className = 'spark';
+      spark.style.left = e.clientX + 'px';
+      spark.style.top = e.clientY + 'px';
+      const colors = ['#FF6B00', '#FF8C00', '#cc2200', '#FFD700'];
+      spark.style.background = colors[Math.floor(Math.random() * colors.length)];
+      spark.style.width = spark.style.height = (4 + Math.random() * 6) + 'px';
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 600);
+    });
+
+    // ========== SUBMIT FORMULARIO ==========
+    function handleSubmit(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value;
+      const telefono = document.getElementById('telefono').value;
+      const provincia = document.getElementById('provincia').value;
+      const cantidad = document.getElementById('cantidad').value;
+      const modelo = document.getElementById('modelo').value || 'Sin especificar';
+      const mensaje = document.getElementById('mensaje').value;
+
+      // Armar mensaje para WhatsApp
+      const msg = encodeURIComponent(
+        `💥 *NUEVO PEDIDO DINAMITA*\n\n` +
+        `👤 Nombre: ${nombre}\n` +
+        `📱 Teléfono: ${telefono}\n` +
+        `📍 Provincia: ${provincia}\n` +
+        `🔥 Cantidad: ${cantidad}\n` +
+        `🎨 Modelo: ${modelo}\n` +
+        `📝 Mensaje: ${mensaje || 'Ninguno'}\n\n` +
+        `¡Espero su respuesta!`
+      );
+
+      const whatsappUrl = `https://wa.me/5491100000000?text=${msg}`;
+
+      // Mostrar toast
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+
+      // Abrir WhatsApp
+      setTimeout(() => window.open(whatsappUrl, '_blank'), 600);
+
+      // Reset form
+      setTimeout(() => e.target.reset(), 1000);
+    }
+
+    // ========== NAVBAR SCROLL EFFECT ==========
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        nav.style.background = 'rgba(10,10,10,0.98)';
+      } else {
+        nav.style.background = 'rgba(10,10,10,0.92)';
+      }
+    });
+
+    // ========== CLICK EXPLOSION en botones primarios ==========
+    document.querySelectorAll('.btn-primary, .btn-submit').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const rect = this.getBoundingClientRect();
+        for (let i = 0; i < 8; i++) {
+          const spark = document.createElement('div');
+          spark.className = 'spark';
+          spark.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 60) + 'px';
+          spark.style.top = (rect.top + rect.height / 2 + (Math.random() - 0.5) * 40) + 'px';
+          spark.style.width = spark.style.height = (6 + Math.random() * 8) + 'px';
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 700);
+        }
+      });
+    });
+
+    // ========== SMOOTH SCROLL para links internos ==========
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ========== CONTADOR ANIMADO en stats ==========
+    const stats = document.querySelectorAll('.stat-num');
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const text = el.textContent;
+          const num = parseInt(text.replace(/\D/g, ''));
+          if (isNaN(num)) return;
+          const suffix = text.replace(/[0-9]/g, '');
+          let start = 0;
+          const duration = 1500;
+          const step = num / (duration / 16);
+          const timer = setInterval(() => {
+            start = Math.min(start + step, num);
+            el.textContent = Math.floor(start) + suffix;
+            if (start >= num) clearInterval(timer);
+          }, 16);
+          statsObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    stats.forEach(s => statsObserver.observe(s));
+  </script>
+</body>
+</html>
